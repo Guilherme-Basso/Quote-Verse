@@ -10,7 +10,8 @@ import { buscarFraseAleatoria } from '../services/quoteService';
 import { buscarPersonagemAleatorio } from '../services/characterService';
 import { traduzirFrase } from '../services/translationService';
 
-function Home() {
+function Home({ tema, onTemaChange }) {
+
   const [frase, setFrase] = useState(null);
   const [personagem, setPersonagem] = useState(null);
   const [traducao, setTraducao] = useState('');
@@ -64,7 +65,10 @@ function Home() {
 
   return (
     <>
-      <Header />
+      <Header
+        tema={tema}
+        onTemaChange={onTemaChange}
+      />
 
       <main className="home">
         <div className="home-heading">

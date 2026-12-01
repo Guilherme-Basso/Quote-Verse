@@ -109,3 +109,145 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+
+/* =================================
+   SISTEMA DE TEMAS - QUOTEVERSE
+================================= */
+
+:root {
+  --page-bg: #faf9fc;
+  --header-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-secondary: #f5f1fc;
+  --primary-text: #29213b;
+  --secondary-text: #777184;
+  --border-color: #eeeaf3;
+  --accent-color: #7c3aed;
+  --accent-hover: #6d28d9;
+  --character-bg: #f0eafa;
+}
+
+/* TEMA CLARO */
+:root[data-theme="claro"] {
+  color-scheme: light;
+}
+
+/* TEMA ESCURO */
+:root[data-theme="escuro"] {
+  color-scheme: dark;
+
+  --page-bg: #15131c;
+  --header-bg: #211d2b;
+  --card-bg: #272231;
+  --card-secondary: #342a43;
+  --primary-text: #f5f3fa;
+  --secondary-text: #c1b8d0;
+  --border-color: #40364e;
+  --accent-color: #bb86fc;
+  --accent-hover: #a56bea;
+  --character-bg: #342a43;
+}
+
+/* TEMA SUPER CLARO - DIVERSÃO */
+:root[data-theme="super-claro"] {
+  color-scheme: light;
+
+  --page-bg: #fff0f7;
+  --header-bg: #ffb3d9;
+  --card-bg: #ffffff;
+  --card-secondary: #d9f7ff;
+  --primary-text: #5b176e;
+  --secondary-text: #9a347e;
+  --border-color: #ff75b8;
+  --accent-color: #ff299c;
+  --accent-hover: #d90076;
+  --character-bg: #fff0a8;
+}
+
+/* Aplicação das variáveis */
+
+body {
+  background: var(--page-bg);
+  color: var(--primary-text);
+  transition: background 0.3s, color 0.3s;
+}
+
+.header {
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.3s;
+}
+
+.home-heading h1 {
+  color: var(--primary-text);
+}
+
+.home-heading p {
+  color: var(--secondary-text);
+}
+
+.character-image-container {
+  background: var(--character-bg);
+}
+
+.character-display h2 {
+  color: var(--accent-color);
+}
+
+.quote-original,
+.quote-translation {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+.quote-translation {
+  background: var(--card-secondary);
+}
+
+.quote-original p,
+.quote-translation p {
+  color: var(--primary-text);
+}
+
+.quote-author {
+  color: var(--secondary-text);
+}
+
+.language-label {
+  color: var(--accent-color);
+}
+
+.generate-button {
+  background: var(--accent-color);
+}
+
+.generate-button:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.loading {
+  color: var(--secondary-text);
+}
+
+.theme-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-selector label {
+  color: var(--primary-text);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.theme-selector select {
+  padding: 9px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--card-bg);
+  color: var(--primary-text);
+  cursor: pointer;
+  font-size: 13px;
+}

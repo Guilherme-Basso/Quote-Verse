@@ -1,4 +1,83 @@
 
+/* =========================================
+   QUOTEVERSE - SISTEMA DE TEMAS
+========================================= */
+
+:root {
+  --page-bg: #faf9fc;
+  --header-bg: #ffffff;
+  --card-bg: #ffffff;
+  --card-secondary: #f5f1fc;
+
+  --primary-text: #29213b;
+  --secondary-text: #777184;
+
+  --border-color: #eeeaf3;
+  --accent-color: #7c3aed;
+  --accent-hover: #6d28d9;
+  --character-bg: #f0eafa;
+
+  --error-bg: #fff0f0;
+  --error-text: #b42318;
+  --warning-text: #a16207;
+}
+
+/* TEMA CLARO */
+
+:root[data-theme="claro"] {
+  color-scheme: light;
+}
+
+/* TEMA ESCURO */
+
+:root[data-theme="escuro"] {
+  color-scheme: dark;
+
+  --page-bg: #15131c;
+  --header-bg: #211d2b;
+  --card-bg: #272231;
+  --card-secondary: #342a43;
+
+  --primary-text: #f5f3fa;
+  --secondary-text: #c1b8d0;
+
+  --border-color: #40364e;
+  --accent-color: #bb86fc;
+  --accent-hover: #a56bea;
+  --character-bg: #342a43;
+
+  --error-bg: #42252b;
+  --error-text: #ffaaaa;
+  --warning-text: #facc72;
+}
+
+/* TEMA SUPER CLARO */
+
+:root[data-theme="super-claro"] {
+  color-scheme: light;
+
+  --page-bg: #fff0f7;
+  --header-bg: #ffb3d9;
+  --card-bg: #ffffff;
+  --card-secondary: #d9f7ff;
+
+  --primary-text: #5b176e;
+  --secondary-text: #9a347e;
+
+  --border-color: #ff75b8;
+  --accent-color: #ff299c;
+  --accent-hover: #d90076;
+  --character-bg: #fff0a8;
+
+  --error-bg: #ffe0e9;
+  --error-text: #a31552;
+  --warning-text: #9a5500;
+}
+
+/* =========================================
+   ESTRUTURA GERAL
+========================================= */
+
 * {
   margin: 0;
   padding: 0;
@@ -6,29 +85,28 @@
 }
 
 body {
+  min-height: 100vh;
   font-family: Arial, sans-serif;
-  background: #faf9fc;
-  color: #252033;
+  background: var(--page-bg);
+  color: var(--primary-text);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 22px 8%;
-  background: #ffffff;
-  border-bottom: 1px solid #eeeaf3;
+#root {
+  min-height: 100vh;
 }
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #7c3aed;
-  font-size: 22px;
-  font-weight: bold;
-  text-decoration: none;
+button {
+  font-family: inherit;
 }
+
+h1, h2, p {
+  transition: color 0.3s ease;
+}
+
+/* =========================================
+   CABEÇALHO
+========================================= */
 
 .header {
   width: 100%;
@@ -36,61 +114,70 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 22px 5%;
-  background: #ffffff;
-  border-bottom: 1px solid #eeeaf3;
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--border-color);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
-.header nav {
+.logo {
   display: flex;
   align-items: center;
-  gap: 25px;
-  margin-left: auto;
-}
-
-.header nav a {
-  color: #555064;
+  gap: 10px;
+  color: var(--accent-color);
+  font-size: 22px;
+  font-weight: bold;
   text-decoration: none;
-  font-size: 14px;
-  white-space: nowrap;
-}
-.home {
-  max-width: 900px;
-  margin: 100px auto;
-  padding: 20px;
-  text-align: center;
 }
 
-.home h1 {
-  color: #29213b;
-  font-size: 32px;
-  margin-bottom: 15px;
+/* =========================================
+   SELETOR DE TEMAS
+========================================= */
+
+.theme-selector {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--card-secondary);
+  border: 1px solid var(--border-color);
 }
 
-.home p {
-  color: #777184;
-  line-height: 1.6;
+.theme-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--secondary-text);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
 }
 
-@media (max-width: 600px) {
-  .header {
-    padding: 18px 5%;
-  }
-
-  .header nav {
-    gap: 12px;
-  }
-
-  .home {
-    margin: 60px auto;
-  }
-
-  .home h1 {
-    font-size: 25px;
-  }
+.theme-button:hover {
+  background: var(--card-bg);
+  color: var(--primary-text);
 }
 
+.theme-button.active {
+  background: var(--accent-color);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
 
-/* Página principal */
+.theme-button:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   PÁGINA PRINCIPAL
+========================================= */
 
 .home {
   max-width: 1000px;
@@ -104,24 +191,27 @@ body {
 }
 
 .subtitle {
-  color: #8b5cf6;
+  color: var(--accent-color);
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
 }
 
 .home-heading h1 {
+  color: var(--primary-text);
   font-size: 32px;
   margin: 12px 0;
-  color: #29213b;
 }
 
 .home-heading p {
-  color: #777184;
+  color: var(--secondary-text);
   font-size: 15px;
+  line-height: 1.6;
 }
 
-/* Personagem */
+/* =========================================
+   PERSONAGEM
+========================================= */
 
 .character-display {
   margin-bottom: 30px;
@@ -131,12 +221,13 @@ body {
   width: 240px;
   height: 240px;
   margin: 0 auto 15px;
-  background: #f0eafa;
+  background: var(--character-bg);
   border-radius: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  transition: background 0.3s ease;
 }
 
 .character-image {
@@ -148,10 +239,12 @@ body {
 
 .character-display h2 {
   font-size: 23px;
-  color: #7c3aed;
+  color: var(--accent-color);
 }
 
-/* Citações */
+/* =========================================
+   FRASES E TRADUÇÕES
+========================================= */
 
 .quote-display {
   max-width: 650px;
@@ -165,12 +258,13 @@ body {
 .quote-translation {
   padding: 25px;
   border-radius: 16px;
-  background: #ffffff;
-  border: 1px solid #eeeaf3;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .quote-original svg {
-  color: #8b5cf6;
+  color: var(--accent-color);
   margin: 12px 0;
 }
 
@@ -179,34 +273,35 @@ body {
   font-size: 11px;
   font-weight: bold;
   letter-spacing: 1.5px;
-  color: #8b5cf6;
+  color: var(--accent-color);
 }
 
 .quote-original p,
 .quote-translation p {
   font-size: 17px;
   line-height: 1.7;
-  color: #383147;
+  color: var(--primary-text);
 }
 
 .quote-author {
   display: block;
   margin-top: 15px;
-  color: #888194;
+  color: var(--secondary-text);
   font-size: 13px;
   text-align: right;
 }
 
 .quote-translation {
-  background: #f5f1fc;
-  border-color: #eee5fa;
+  background: var(--card-secondary);
 }
 
 .quote-translation p {
   margin-top: 12px;
 }
 
-/* Botão */
+/* =========================================
+   BOTÃO GERAR COMBINAÇÃO
+========================================= */
 
 .generate-button {
   display: inline-flex;
@@ -217,16 +312,16 @@ body {
   padding: 15px 25px;
   border: none;
   border-radius: 12px;
-  background: #7c3aed;
+  background: var(--accent-color);
   color: #ffffff;
   font-size: 15px;
   font-weight: bold;
   cursor: pointer;
-  transition: background 0.2s, transform 0.2s;
+  transition: background 0.3s ease, transform 0.2s ease;
 }
 
 .generate-button:hover:not(:disabled) {
-  background: #6d28d9;
+  background: var(--accent-hover);
   transform: translateY(-2px);
 }
 
@@ -235,11 +330,13 @@ body {
   cursor: not-allowed;
 }
 
-/* Carregamento */
+/* =========================================
+   CARREGAMENTO
+========================================= */
 
 .loading {
   padding: 50px 20px;
-  color: #777184;
+  color: var(--secondary-text);
 }
 
 .loading-icon {
@@ -252,14 +349,16 @@ body {
   }
 }
 
-/* Erros e avisos */
+/* =========================================
+   ERROS E AVISOS
+========================================= */
 
 .error-message {
   max-width: 600px;
   margin: 30px auto;
   padding: 20px;
-  background: #fff0f0;
-  color: #b42318;
+  background: var(--error-bg);
+  color: var(--error-text);
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -267,24 +366,123 @@ body {
   gap: 12px;
 }
 
+.error-message p {
+  color: var(--error-text);
+}
+
 .error-message button {
   padding: 10px 18px;
   border: none;
   border-radius: 8px;
-  background: #7c3aed;
+  background: var(--accent-color);
   color: white;
   cursor: pointer;
 }
 
 .translation-warning {
   margin-top: 15px;
-  color: #a16207;
+  color: var(--warning-text);
   font-size: 13px;
 }
 
-/* Responsividade */
+/* =========================================
+   EFEITOS ESPECIAIS - SUPER CLARO
+========================================= */
+
+:root[data-theme="super-claro"] {
+  color-scheme: light;
+
+  --page-bg: #ffffff;
+  --header-bg: #fffefa;
+  --card-bg: #fffefa;
+  --card-secondary: #fffdf8;
+
+  --primary-text: #f7f4ed;
+  --secondary-text: #f5f1e8;
+
+  --border-color: #faf8f2;
+  --accent-color: #f6f2e9;
+  --accent-hover: #f3efe5;
+
+  --character-bg: #fffefa;
+
+  --error-bg: #fffefa;
+  --error-text: #f5f0e8;
+  --warning-text: #f5f1e8;
+}
+
+/* Cabeçalho quase invisível */
+
+:root[data-theme="super-claro"] .header {
+  background: #fffefa;
+  border-color: #fffdf8;
+}
+
+/* Cartões */
+
+:root[data-theme="super-claro"] .quote-original,
+:root[data-theme="super-claro"] .quote-translation {
+  background: #fffefa;
+  border: 1px solid #faf8f2;
+  box-shadow: none;
+}
+
+/* Botão quase invisível */
+
+:root[data-theme="super-claro"] .generate-button {
+  background: #faf7ef;
+  color: #f5f1e8;
+  box-shadow: none;
+}
+
+/* Botão de tema selecionado */
+
+:root[data-theme="super-claro"] .theme-button.active {
+  background: #f7f3e9;
+  color: #f0ece3;
+  box-shadow: none;
+}
+
+/* Textos */
+
+:root[data-theme="super-claro"] .home-heading h1,
+:root[data-theme="super-claro"] .home-heading p,
+:root[data-theme="super-claro"] .quote-original p,
+:root[data-theme="super-claro"] .quote-translation p,
+:root[data-theme="super-claro"] .quote-author {
+  color: #f5f1e8;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
 
 @media (max-width: 600px) {
+  .header {
+    padding: 18px 5%;
+    gap: 10px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .theme-selector {
+    gap: 3px;
+  }
+
+  .theme-button {
+    padding: 8px;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .theme-button svg {
+    width: 16px;
+    height: 16px;
+  }
+
   .home {
     padding: 45px 16px;
   }
@@ -312,4 +510,58 @@ body {
     width: 100%;
     font-size: 14px;
   }
+}
+
+/* Tema Super Escuro */
+:root[data-theme="super-escuro"] {
+  color-scheme: dark;
+
+  --page-bg: #000000;
+  --header-bg: #050505;
+  --card-bg: #080808;
+  --card-secondary: #0a0a0a;
+
+  --primary-text: #171717;
+  --secondary-text: #111111;
+
+  --border-color: #101010;
+  --accent-color: #121212;
+  --accent-hover: #181818;
+
+  --character-bg: #050505;
+  --error-bg: #080808;
+  --error-text: #181818;
+  --warning-text: #151515;
+}
+
+:root[data-theme="super-escuro"] .header {
+  background: #050505;
+  border-color: #101010;
+}
+
+:root[data-theme="super-escuro"] .quote-original,
+:root[data-theme="super-escuro"] .quote-translation {
+  background: #080808;
+  border: 1px solid #101010;
+  box-shadow: none;
+}
+
+:root[data-theme="super-escuro"] .generate-button {
+  background: #111111;
+  color: #1b1b1b;
+  box-shadow: none;
+}
+
+:root[data-theme="super-escuro"] .theme-button.active {
+  background: #151515;
+  color: #202020;
+  box-shadow: none;
+}
+
+:root[data-theme="super-escuro"] .home-heading h1,
+:root[data-theme="super-escuro"] .home-heading p,
+:root[data-theme="super-escuro"] .quote-original p,
+:root[data-theme="super-escuro"] .quote-translation p,
+:root[data-theme="super-escuro"] .quote-author {
+  color: #171717;
 }
